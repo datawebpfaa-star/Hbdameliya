@@ -1,0 +1,104 @@
+<!doctype html>
+
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Selamat Ulang Tahun, Cintaku, pacarkuu💖</title>
+  <style>
+    :root{--bg1:#ff9a9e;--bg2:#fad0c4;--card:#ffffff;--accent:#ff6f91}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;font-family:Inter,system-ui,Segoe UI,Arial;background:linear-gradient(135deg,var(--bg1),var(--bg2));display:flex;align-items:center;justify-content:center;padding:24px}
+    .card{width:100%;max-width:760px;background:var(--card);border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,0.12);overflow:hidden;position:relative}
+    header{display:flex;gap:16px;padding:24px 24px 12px}
+    .avatar{width:96px;height:96px;border-radius:50%;overflow:hidden;flex:0 0 96px;border:4px solid rgba(255,111,145,0.12)}
+    .avatar img{width:100%;height:100%;object-fit:cover}
+    .head-text{flex:1}
+    .head-text h1{margin:0;font-size:20px;color:var(--accent)}
+    .head-text p{margin:6px 0 0;color:#666}
+    .content{padding:8px 24px 32px}
+    .message{white-space:pre-line;color:#333;line-height:1.6;font-size:16px}
+    .actions{display:flex;gap:12px;padding:0 24px 24px}
+    .btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+    .btn-primary{background:var(--accent);color:#fff}
+    .btn-ghost{background:transparent;border:1px solid #eee}
+    .footer{padding:12px 24px;color:#999;font-size:14px}/* confetti canvas sits above everything */
+#confetti-canvas{position:absolute;inset:0;pointer-events:none}
+
+@media (max-width:480px){.avatar{width:72px;height:72px;flex:0 0 72px}.head-text h1{font-size:18px}}
+
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <canvas id="confetti-canvas"></canvas>
+    <header>
+      <div class="avatar">
+        <!-- Ganti src dengan foto pacar jika mau -->
+        <img src="https://i.ibb.co.com/qYzptf0N/Screenshot-20251111-051958.jpg" alt="Foto" />
+      </div>
+      <div class="head-text">
+        <h1>Selamat Ulang Tahun, Cintaku Pacarku💖</h1>
+        <p>Hari ini spesial karena kamu. Aku harap kamu suka, maaf ya daffa cuman ngasih ini</p>
+      </div>
+    </header><div class="content">
+  <div class="message" id="message">Selamat ulang tahun untuk seseorang yang paling aku sayang di dunia ini 💖
+
+Hari ini adalah hari yang spesial, bukan cuma karena kamu bertambah umur, tapi karena dunia pernah dikasih anugerah seindah kamu. Aku bersyukur banget bisa jadi bagian dari hidupmu, bisa lihat senyum kamu tiap hari, dan bisa tahu gimana luar biasanya kamu sebagai manusia.
+
+Aku tahu kadang kita nggak selalu sempurna, kadang ada salah paham, kadang ada jarak, tapi satu hal yang nggak pernah berubah — rasa sayangku ke kamu selalu sama, bahkan makin besar setiap harinya.
+
+Di hari ulang tahunmu ini, aku cuma mau kamu tahu: kamu pantas dapetin semua hal baik di dunia. Semoga setiap langkah yang kamu ambil selalu dipenuhi keberkahan, kebahagiaan, dan cinta yang tulus.
+
+Aku bakal selalu ada buat kamu — dalam suka, duka, dan semua hal di antara itu.
+
+Terima kasih udah hadir dan bikin hidupku jadi lebih berwarna.
+
+I love you more than words can say. Happy birthday, cintaku 🎂💐💞</div> </div>
+
+<div class="actions">
+  <button class="btn btn-primary" id="btn-confetti">Rayakan 🎉</button>
+</div>
+
+<div class="footer">©DAFFA VAIZ</div>
+
+  </div>  <script>
+    // Simple confetti (no libs) - lightweight
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let W = canvas.width = canvas.clientWidth;
+    let H = canvas.height = canvas.clientHeight;
+    window.addEventListener('resize', () => { W = canvas.width = canvas.clientWidth; H = canvas.height = canvas.clientHeight; });
+
+    function random(min,max){return Math.random()*(max-min)+min}
+    function createConfetti(){
+      const pieces = [];
+      for(let i=0;i<120;i++){
+        pieces.push({x:random(0,W),y:random(-H,0),r:random(6,12),d:random(10,30),w:random(6,14),c:['#ff6f91','#ff9a9e','#ffd166','#06d6a0'][Math.floor(Math.random()*4)],tilt:random(-10,10)});
+      }
+      return pieces;
+    }
+    let pieces = [];
+    let anim;
+    function startConfetti(){ pieces = createConfetti(); cancelAnimationFrame(anim); run(); setTimeout(()=>{ cancelAnimationFrame(anim); clear(); }, 5000); }
+    function run(){ ctx.clearRect(0,0,W,H); for(let p of pieces){ p.y += Math.cos(p.d)*1.5 + 2; p.x += Math.sin(p.d); p.tilt += 0.2; ctx.fillStyle = p.c; ctx.beginPath(); ctx.ellipse(p.x, p.y, p.w, p.r, p.tilt*Math.PI/180, 0, Math.PI*2); ctx.fill(); } anim = requestAnimationFrame(run); }
+    function clear(){ ctx.clearRect(0,0,W,H); }
+
+    document.getElementById('btn-confetti').addEventListener('click', startConfetti);
+
+    // Edit message modal (prompt simple)
+    document.getElementById('btn-edit').addEventListener('click', ()=>{
+      const cur = document.getElementById('message').innerText;
+      const edited = prompt('Edit pesan ulang tahun (boleh taruh nama):', cur);
+      if(edited!==null) document.getElementById('message').innerText = edited;
+    });
+
+    // Download current page as HTML file
+    document.getElementById('btn-download').addEventListener('click', ()=>{
+      const doc = '<!doctype html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([doc], {type: 'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'ucapan_hbd.html'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+  </script></body>
+</html>
